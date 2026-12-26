@@ -1,0 +1,54 @@
+
+> montlino-order-automation@2.0.0 test
+> node test.cjs && node server-test.cjs
+
+PASS common phrasing, reverse ordering and decimal quantities
+PASS ambiguous text rejected
+PASS stock reservation and auto PI
+PASS duplicate event ignores replay
+PASS duplicate order with new event held
+PASS insufficient stock prevents PI
+PASS unknown fabric blocked
+PASS restock and recheck
+PASS stock cannot undercut reservations
+PASS payment capture automatically routes Accounts
+PASS payment replay idempotency
+PASS incorrect customer and PI rejected
+PASS payment mismatch blocks approval
+PASS final invoice cannot precede approvals
+PASS full happy path + exactly-once final invoice
+PASS failed Accounts notification retry
+PASS failed Cutting notification retry
+PASS failed final delivery preserves issued invoice
+PASS cancellation with unverified payment blocked
+19 tests passed
+PASS health and persistent DB ready
+PASS anonymous order list denied
+PASS invalid credential denied
+PASS unsigned webhook rejected
+PASS bad signature rejected
+PASS expired HMAC timestamp rejected
+PASS signed order creates PI and reserves stock
+PASS replayed webhook remains idempotent
+PASS same event ID different content rejected
+PASS concurrent incoming orders cannot oversell
+PASS sales cannot approve payment
+PASS cutting cannot finalize before payment
+PASS signed payment captures reference without verification
+PASS cutting sees only approved work
+PASS explicit bank check required
+PASS Accounts approves and releases cutting
+PASS explicit cutting confirmation required
+PASS final invoice generated only once
+PASS conflicting action idempotency key blocked
+PASS unauthorized inventory edit denied
+PASS stock cannot drop below reservations; rollback preserved
+PASS outbox failure persists and retries safely
+PASS accounts cannot read admin audit
+PASS audit hash chain verifies
+PASS backup is readable and includes orders
+PASS restart preserves invoice, stock and idempotency
+PASS authenticated PI and invoice PDFs are downloadable
+PASS cutting denied final invoice PDF
+PASS real mode fails closed
+29 persistent backend tests passed
