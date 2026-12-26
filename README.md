@@ -2,7 +2,7 @@
 Practical assessment | Mock WhatsApp and stock data | No genuine customer, financial, or tax data.
 
 ## Try it
-Open `index.html` in a modern browser (serve locally using `python -m http.server 8000` for the sample CSV download). No API key or external dependency is required. Browser-local storage persists demo records. Reset from the sidebar.
+Open the Vercel demo in a modern browser or run `npm run demo` (Node 24) and open localhost:8080. No API key or external dependency is required. The public connected demo stores an encrypted server-issued session token in the browser. To run locally with SQLite, use npm run demo rather than a static file server. Reset from the sidebar.
 
 1. Click **Start guided order** / **Sample order** then **Process incoming order**.
 2. Review extracted codes, available stock, reserved stock and the automatically drafted PI. View/download PDF.
@@ -24,7 +24,7 @@ Use unique webhook keys, payment references and invoice numbers, transactional o
 Prototype uses HTML, CSS, JavaScript, browser storage, a dependency-free PDF generator, and simulated delivery adapters. Real AI/API calls are NOT performed.
 
 ## Persistent backend (v2)
-The Vercel demo is still a browser-local, zero-credential simulation. A separate Node.js 24 backend provides a durable **simulated** API on a single host. It is tested, not connected to Vercel, WhatsApp, a bank, or actual customer systems.
+The Vercel demo now calls the server-side /api/demo route (see v3 below). A separate Node.js 24 backend provides a durable **simulated** API on a single host. It is tested, not connected to Vercel, WhatsApp, a bank, or actual customer systems.
 
 ```
 npm test
@@ -47,3 +47,12 @@ Run npm test: 19 engine tests + 29 HTTP/SQLite tests. Results in test-results.tx
 
 ### Remaining go-live gates
 Production adapters (official WhatsApp API eligibility and templates, authorized Google Sheets access and reconciliation, actual bank verification or finance integration), production-grade identity provider/MFA, trusted secret storage/rotation, TLS, managed persistent database for multiple replicas, queue delivery callbacks and backoff/dead-letter processing, observability/alerts, recovery drills, privacy review and accounting-approved GST details. Live transport remains intentionally disabled. This repository is a production-oriented sandbox, not a certified production system.
+
+## v3 — connected frontend / backend
+All order, stock, payment, approval, failure/retry and PDF actions now POST to /api/demo. The frontend renders the returned server state and displays the API connection/revision. There is no local fallback that silently runs order mutations in the browser.
+
+- Public Vercel deployment: Node function api/demo.js invokes the shared server-side demo-api.cjs engine. AES-256-GCM encrypted session snapshots are issued by the backend and carried in browser storage. Session encryption key is configured in the hosting environment, never in source. This permits a zero-infrastructure-cost synthetic demo without a shared cloud database. Reload preserves the session. Visitors are isolated, but old tokens can be replayed/forked; no distributed locking or production-grade authorization in this public sandbox. All role controls on this public demo are intentionally simulated; do not enter real data.
+- Self-host connected persistent demo: `npm run demo` starts demo-server.cjs and serves exactly the same frontend at http://127.0.0.1:8080. The API stores each workspace in SQLite with revision compare-and-swap; reloads and process restarts preserve records. The browser holds an opaque random session token instead of server data. Intended for isolated assessment use, not production authentication. The separate authenticated server.cjs remains the role-protected API for deployment engineering.
+- `npm test` runs 19 engine + 29 role-protected HTTP/SQLite + 33 connected transport tests = 81 automated checks. Public sealed storage and SQLite paths are both tested; live WhatsApp, bank and Google Sheets are still simulated.
+
+For actual production, migrate to a shared transactional database and verified external connectors, and connect the interface to the role-protected identity layer. No actual payment or commercial invoice is produced.

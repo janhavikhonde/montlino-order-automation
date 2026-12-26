@@ -1,6 +1,6 @@
 
-> montlino-order-automation@2.0.0 test
-> node test.cjs && node server-test.cjs
+> montlino-order-automation@3.0.0 test
+> node test.cjs && node server-test.cjs && node connected-test.cjs
 
 PASS common phrasing, reverse ordering and decimal quantities
 PASS ambiguous text rejected
@@ -52,3 +52,37 @@ PASS authenticated PI and invoice PDFs are downloadable
 PASS cutting denied final invoice PDF
 PASS real mode fails closed
 29 persistent backend tests passed
+PASS SQLite — connect and initialize
+PASS SQLite — server extracts order and reserves stock
+PASS SQLite — server PDF generated
+PASS SQLite — repeated webhook does not duplicate
+PASS SQLite — final invoice blocked before payment
+PASS SQLite — payment capture and Accounts notification
+PASS SQLite — approval requires confirmation
+PASS SQLite — verified Accounts releases Cutting
+PASS SQLite — Cutting completes and stock consumed
+PASS SQLite — final PDF download
+PASS SQLite — state survives reload
+PASS SQLite — insufficient stock blocks PI
+PASS SQLite — notification failure and retry
+PASS SQLite — new session isolated
+PASS SQLite — tampered session rejected
+PASS SQLite — backend restart preserves final invoice
+PASS SQLite — reset creates clean isolated workspace
+PASS sealed — connect and initialize
+PASS sealed — server extracts order and reserves stock
+PASS sealed — server PDF generated
+PASS sealed — repeated webhook does not duplicate
+PASS sealed — final invoice blocked before payment
+PASS sealed — payment capture and Accounts notification
+PASS sealed — approval requires confirmation
+PASS sealed — verified Accounts releases Cutting
+PASS sealed — Cutting completes and stock consumed
+PASS sealed — final PDF download
+PASS sealed — state survives reload
+PASS sealed — insufficient stock blocks PI
+PASS sealed — notification failure and retry
+PASS sealed — new session isolated
+PASS sealed — tampered session rejected
+PASS sealed — reset creates clean isolated workspace
+33 connected API tests passed
