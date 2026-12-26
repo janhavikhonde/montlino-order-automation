@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="FabricFlow assessment: a working simulation from WhatsApp order to commercial invoice."><title>MONTLINO | Order Automation Studio</title><style>:root{--ink:#172a28;--muted:#647470;--line:#dce5df;--panel:#fff;--bg:#f6f8f5;--green:#215a46;--dark:#152f2a;--accent:#c9a866;--shadow:0 3px 14px #16382a09;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:16px}
+*{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:244px 1fr;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.44;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #bc9050;outline-offset:3px}.sidebar{position:sticky;top:0;height:100vh;background:var(--dark);color:#eaf1ed;padding:27px 18px 20px;display:flex;flex-direction:column}.brand{display:flex;gap:12px;align-items:center;padding:0 7px 34px}.logo{height:45px;width:45px;border:1px solid #a6baac;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:24px;color:#fff}.logo span{color:#d4b77d;margin-left:-5px;transform:translateY(3px)}.brand strong{font-size:21px;letter-spacing:-.7px}.brand small,.nav-label{display:block;letter-spacing:1.7px;font-size:10px;color:#b9ccc1;font-weight:700;margin-top:3px}.nav-label{padding:0 12px 11px}.nav{background:transparent;color:#c6d6ce;text-align:left;width:100%;padding:13px 12px;border:0;border-radius:8px;margin:3px 0;font-size:14px;font-weight:550}.nav:hover,.nav.active{background:#2e5045;color:#fff}.nav.active{box-shadow:inset 3px 0 #d5b678}.sidebar-bottom{margin-top:auto;font-size:13px;line-height:1.7;padding:8px;color:#dae6de}.sidebar-bottom small{font-size:12px;color:#a2baae}.sidebar hr{border:0;border-top:1px solid #3c5c50;margin:18px 0}.dot{display:inline-block;height:8px;width:8px;border-radius:50%;background:#72bd8c;margin-right:6px;flex:none}.ghost{background:transparent;border:1px solid #587064;border-radius:7px;padding:9px 11px;color:inherit;font-size:13px}.ghost:hover{background:#3d594f}main{min-width:0}.top{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.breadcrumb{font-size:14px;color:var(--muted)}.breadcrumb span{margin:0 8px;color:#aab5ae}.breadcrumb strong{color:var(--ink)}.top-right{display:flex;gap:10px;align-items:center}.avatar{width:34px;height:34px;background:#e6ede5;color:#2b5144;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}.hero{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:30px 34px 24px}.eyebrow{letter-spacing:1.45px;font-size:11px;font-weight:800;color:#698279}.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,3.2vw,47px);font-weight:500;letter-spacing:-1.5px;margin:6px 0 8px}.hero p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}.hero-status{font-size:13px;padding:10px 12px;border:1px solid var(--line);background:#fff;border-radius:8px;white-space:nowrap}.view{padding:0 34px 25px}.hidden{display:none!important}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.metric{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:var(--shadow)}.metric small{font-size:13px;color:var(--muted)}.metric strong{display:block;font-size:30px;letter-spacing:-1px;margin-top:6px;font-weight:650}.metric span{font-size:12px;color:var(--muted)}.desk{display:grid;grid-template-columns:minmax(325px,.94fr) minmax(380px,1.22fr);gap:16px;align-items:start}.card{background:var(--panel);border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow);padding:20px;min-width:0}.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:15px}.card h2{font-size:20px;letter-spacing:-.5px;margin:4px 0 0;font-weight:650}.card p{font-size:14px;color:var(--muted);line-height:1.55;margin:7px 0}.badge{padding:5px 9px;border-radius:5px;font-size:11px;font-weight:750;white-space:nowrap;display:inline-flex;align-items:center;line-height:1.25}.demo{background:#faf0d9;color:#876321}.green{background:#e3f0e5;color:#276047}.amber{background:#fff3dc;color:#845d13}.red{background:#fbebe7;color:#aa4734}.outline{border:1px solid var(--line);color:var(--muted)}.chat{background:#e9eee6;border:1px solid #dbe4d9;border-radius:9px;padding:12px;margin-bottom:16px;min-height:132px}.chathead{display:flex;align-items:center;gap:9px;padding-bottom:9px;border-bottom:1px solid #d7e2d4;font-size:13px}.chathead .dot{margin-left:auto}.chathead small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.chat-icon{border-radius:50%;background:#43816a;color:white;font-weight:bold;width:30px;height:30px;display:grid;place-items:center}.bubble{white-space:pre-wrap;margin-top:11px;padding:9px 12px;background:white;border-radius:0 10px 10px 10px;color:#233e34;width:max-content;max-width:100%;font-size:14px;line-height:1.5;overflow-wrap:anywhere;box-shadow:0 1px 3px #0001}.chat-time{display:block;font-size:10px;color:#718675;margin-top:5px}form label,.failure-row label{font-size:13px;color:#445b51;font-weight:650;display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}input,textarea,select{border:1px solid #d7e1d8;border-radius:7px;padding:10px;min-width:0;max-width:100%;background:#fff;color:var(--ink);font-size:14px}textarea{resize:vertical}.quick{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 13px}.quick button{background:#f5f7f4;border:1px solid #dce5dc;border-radius:6px;color:#466254;font-size:11px;padding:6px 8px}.quick button:hover{background:#e5eee5}.primary,.secondary,.filebutton{border-radius:7px;padding:10px 13px;font-weight:650;font-size:14px;border:1px solid transparent;line-height:1.3;display:inline-flex;align-items:center;justify-content:center;gap:7px}.primary{background:#275b46;color:white}.primary:hover{background:#1d4736}.secondary,.filebutton{background:#fff;border-color:#cad8ce;color:#345b49}.secondary:hover,.filebutton:hover{background:#eef3ee}.full{width:100%}.hint{padding:11px 12px;margin-top:12px;border-radius:7px;background:#f1f5ef;border:1px solid #e5ebe3;font-size:12px;line-height:1.55;color:#556b5c}.empty{padding:40px 12px;text-align:center;color:var(--muted);line-height:1.5}.empty-icon{width:54px;height:54px;border:1px dashed #9ab3a4;border-radius:12px;margin:auto auto 12px;display:grid;place-items:center;color:#789d8b;font-size:28px}.empty strong{color:var(--ink);display:block;font-size:17px}.empty p{font-size:14px}.order-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding-top:3px}.order-heading h3{font-size:19px;margin:0}.muted{color:var(--muted);font-size:13px}.stagebar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:14px 0 15px}.stage{font-size:10px;text-align:center;font-weight:650;color:#89988c}.stage i{display:block;height:5px;border-radius:5px;background:#e7ece7;margin-bottom:6px}.stage.done{color:#2a634a}.stage.done i{background:#579b76}.stage.current{color:#865d16}.stage.current i{background:#c6a75e}.divider{border-top:1px solid var(--line);margin:14px 0}.table-wrap{overflow:auto;border:1px solid #e2eae3;border-radius:8px}table{border-collapse:collapse;width:100%;font-size:13px;text-align:left;white-space:nowrap}th{background:#f3f6f2;color:#597261;padding:10px;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.5px}td{padding:11px 10px;border-top:1px solid #e5ebe3}td small{display:block;color:var(--muted);margin-top:3px}tr.selectable{cursor:pointer}tr.selectable:hover,tr.selected{background:#f0f6ed}tr.selectable td:first-child{font-weight:750;color:#255d46}.totals{display:flex;justify-content:space-between;align-items:end;padding:13px 3px 3px}.totals strong{font-size:24px;letter-spacing:-.8px}.doc-actions,.actions,.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.gate{background:#f8faf6;border:1px solid #dfe9db;padding:13px;border-radius:9px;margin-top:13px}.gate h3{font-size:15px;margin:0 0 6px}.gate p{font-size:13px;margin:0 0 9px}.gate input{width:100%}.gate .two{margin-top:8px}.warn{border-color:#edccbe;background:#fff5ed}.success{border-color:#c8e0cc;background:#edf7ef}.tablecard{margin-top:18px}.filebutton{cursor:pointer}.filebutton input{position:absolute;clip-path:inset(50%);height:1px;width:1px}.failure-row{display:flex;align-items:end;flex-wrap:wrap;gap:10px;background:#f5f7f4;padding:12px;border-radius:8px;margin-bottom:16px}.failure-row label{margin:0}.failure-row .muted{align-self:center}.entry{display:grid;grid-template-columns:minmax(120px,160px) 1fr auto;gap:12px;padding:14px 0;border-top:1px solid var(--line);align-items:start}.entry p{margin:2px 0;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}.entry strong{font-size:14px}.entry small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.entry .actions{margin-top:5px}.guide-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}.flow{border-left:2px solid #c7d7c8;margin:20px 0 0 6px;padding-left:18px}.flow>div{position:relative;margin-bottom:19px}.flow>div:before{content:"";position:absolute;background:#637f63;width:9px;height:9px;border-radius:50%;left:-23px;top:6px;box-shadow:0 0 0 3px white}.flow p{margin-top:5px}.control{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.55}.split-title{margin-top:25px!important}.clean{padding-left:18px;color:#52675b;line-height:1.6;font-size:14px}.clean li{margin-bottom:8px}a{color:#27634a}footer{font-size:12px;color:#7c8e81;padding:0 34px 26px}.toast{position:fixed;right:24px;bottom:24px;background:#193d30;color:#fff;padding:13px 18px;border-radius:9px;max-width:min(440px,90vw);z-index:100;box-shadow:0 8px 28px #0003;font-size:14px;line-height:1.4}.toast.error{background:#923c27}.modal-back{position:fixed;inset:0;background:#102c24b3;display:grid;place-items:center;padding:18px;z-index:90}.modal-card{background:white;border-radius:12px;width:min(700px,100%);max-height:90vh;overflow:auto;padding:24px}.modal-top{display:flex;justify-content:space-between;align-items:center;gap:15px}.modal-top h2{margin:0;font-family:Georgia,serif;font-weight:500}.document{margin:15px 0;padding:19px;border:1px solid var(--line);background:white}.document h3{font-size:24px;margin:0 0 3px}.document p{font-size:14px;margin:8px 0}.doc-head{display:flex;justify-content:space-between;gap:10px}.doc-head strong{font-size:20px}.document .legal{font-size:11px;color:var(--muted)}#navfails:not(:empty){background:#ab5a44;color:white;padding:2px 5px;border-radius:4px;margin-left:4px}
+@media(max-width:1050px){body{grid-template-columns:205px 1fr}.sidebar{padding:22px 13px}.top,.hero,.view,footer{padding-left:20px;padding-right:20px}.desk{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.guide-grid{grid-template-columns:1fr}}@media(max-width:650px){body{display:block}.sidebar{position:static;height:auto;padding:12px 10px;display:block}.brand{padding:0 4px 9px}.brand .logo{width:34px;height:34px;font-size:18px}.brand strong{font-size:19px}.nav-label,.sidebar-bottom{display:none}.sidebar nav{display:flex;overflow:auto;gap:2px}.nav{white-space:nowrap;width:auto;font-size:12px;padding:9px 9px;margin:0}.top{height:52px;padding:0 12px}.breadcrumb{font-size:12px}.top-right{gap:5px}.top-right .badge{font-size:9px}.avatar{width:27px;height:27px}.hero{padding:20px 12px;display:block}.hero-status{display:none}.hero h1{font-size:34px}.hero p{font-size:14px}.view,footer{padding-left:12px;padding-right:12px}.card{padding:14px}.desk{grid-template-columns:minmax(0,1fr)}.metrics{gap:8px}.metric{padding:12px}.metric strong{font-size:25px}.card-head h2{font-size:18px}.card-head .badge{font-size:10px}.entry{grid-template-columns:1fr}.entry>div:last-child{display:flex;gap:8px}.two{gap:6px}.stage{font-size:9px}.guide-grid{display:block}.guide-grid>.card{margin-bottom:12px}.document{padding:11px}.doc-head{display:block}.modal-card{padding:15px}}
+.channel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.channel{padding:16px;background:#eef2ec;border:1px solid #d9e3d9;border-radius:12px;min-width:0}.channel>strong{display:block;color:#1e4839;font-size:14px}.channel-message{background:#fff;border:1px solid #dce5df;border-radius:9px;padding:12px;margin-top:12px;overflow-wrap:anywhere}.channel-message p{font-size:14px;line-height:1.5}.channel-message small{font-size:12px;color:#647470}.channel-message button{margin:3px 5px 0 0}.hero h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-1.8px}.brand strong{font-family:Georgia,serif;letter-spacing:1.4px;font-size:19px}.card{box-shadow:0 8px 24px #16382a0b}.hero{background:linear-gradient(110deg,#f5f7ef,#e9efe8)}.primary{background:#173e32}.channel-grid .muted{font-size:14px}@media(max-width:800px){.channel-grid{grid-template-columns:1fr}}
+:root{--ink:#182b2b;--muted:#657271;--line:#dee4e0;--bg:#f4f5f1;--dark:#102b30;--green:#21604b;--accent:#b39a65}
+.sidebar{background:linear-gradient(165deg,#102b30,#153c3a);padding-top:26px}.brand .logo{border-radius:3px;border-color:#c4ae7a;color:#d6bf8b;font-size:28px;min-width:45px}.brand small{letter-spacing:2.1px;font-size:10px;color:#c9bb9a}.nav.active{background:#244c48;box-shadow:inset 3px 0 #c8ac74}.nav:hover{background:#244c48}.hero{background:linear-gradient(105deg,#f6f5ef 15%,#e9efe9 100%);padding-top:28px;padding-bottom:30px;position:relative;border-bottom:1px solid #e1e4db}.hero h1{font-size:clamp(32px,4vw,55px);line-height:1.03;letter-spacing:-1.7px;margin:8px 0 12px;color:#173438}.hero .eyebrow,.card .eyebrow{color:#876d38;letter-spacing:1.25px;font-size:11px}.hero-status{align-self:center;text-align:right;line-height:2;background:white;border:1px solid #dce5df;border-radius:12px;padding:15px 18px;min-width:180px}.hero-status button{margin-top:6px;white-space:nowrap}.metric{border-radius:13px;border-top:2px solid #c3b180;box-shadow:0 5px 16px #142f2707}.metric strong{font-family:Georgia,serif;color:#173c38}.card{border-radius:14px;border-color:#dbe2dc;padding:22px}.card h2{letter-spacing:-.4px}.primary{background:#184b43;border:1px solid #184b43;border-radius:8px;font-weight:650}.primary:hover{background:#236457}.secondary{border-radius:8px;border-color:#c9d4cb}.chat{background:#e6ece3;border:1px solid #d7e0d3}.chathead{background:#183f3d;color:white}.bubble{border-radius:1px 12px 12px 12px;background:#fff;box-shadow:0 3px 8px #102b3010}.channel{background:#eaf0e9;border-radius:11px}.channel-message{border-left:3px solid #7c9d83}.table-wrap{overflow:auto}.gate{border-radius:10px}.document{border:1px solid #dccfae}.top-right .demo{font-weight:700}.filebutton{display:inline-flex;align-items:center;text-decoration:none}.hero-status .dot{background:#3a8f6b}@media(max-width:650px){.sidebar{padding:12px}.hero{padding:20px 12px}.hero-status{display:block;text-align:left;margin:12px 0 0;padding:9px 12px;line-height:1.3}.hero-status button{margin:8px 0 0}.card{padding:14px}.brand .logo{min-width:34px}.nav{font-size:13px}.table-wrap{max-width:100%}}
+</style></head>
+<body>
+<aside class="sidebar"><div class="brand"><div class="logo">M</div><div><strong>MONTLINO</strong><small>ORDER OPERATIONS</small></div></div><div class="nav-label">WORKSPACE</div><nav aria-label="Workspace"><button class="nav active" data-view="workspace">⌂ &nbsp; Order desk</button><button class="nav" data-view="stock">▤ &nbsp; Stock sheet</button><button class="nav" data-view="outbox">▱ &nbsp; Notifications <span id="navfails"></span></button><button class="nav" data-view="audit">◷ &nbsp; Activity log</button><button class="nav" data-view="how">⚙ &nbsp; Integration guide</button></nav><div class="sidebar-bottom"><span class="dot"></span> Assessment sandbox<br><small>Local test records only<br>No real WhatsApp / bank connection</small><hr><button class="ghost light" data-action="reset">Reset sample workspace</button></div></aside>
+<main><header class="top"><div class="breadcrumb">Operations <span>/</span> <strong id="crumb">Order desk</strong></div><div class="top-right"><span class="badge demo">SIMULATION MODE</span><span class="avatar">ML</span></div></header>
+<section class="hero"><div><div class="eyebrow">FABRIC ORDER MANAGEMENT</div><h1 id="thetitle">Order to invoice, automated.</h1><p id="subtitle">Process WhatsApp orders, reserve stock, and coordinate accounts and cutting in one place.</p></div><div class="hero-status"><span class="dot"></span> Simulation ready<br><button class="primary" data-action="guided">Start guided order</button></div></section>
+<section id="workspace" class="view">
+<div class="metrics" id="metrics"></div>
+<div class="desk"><section class="card incoming"><div class="card-head"><div><div class="eyebrow">STEP 01 · INBOUND EVENT</div><h2>WhatsApp simulator</h2></div><span class="badge green">Test channel</span></div><div class="chat"><div class="chathead"><span class="chat-icon">W</span><div><strong id="groupLabel">Sample customer group</strong><small>Simulated inbound message</small></div><span class="dot"></span></div><div class="bubble" id="bubble">WLS-27 12 m<br>CTN-14 5 m</div><span class="chat-time">Incoming demo order · no messages sent</span></div>
+<form id="orderForm"><div class="two"><label>Customer / group<select id="customer"><option>Atlas Tailoring</option><option>Harbor Textiles</option><option>Studio Mercer</option></select></label><label>Webhook event ID<input id="eventid" required maxlength="100"></label></div><label>Customer message<textarea id="message" rows="4" required>WLS-27 12 m
+CTN-14 5 m</textarea></label><div class="quick"><button type="button" data-action="preset" data-value="normal">Sample order</button><button type="button" data-action="preset" data-value="short">Insufficient stock</button><button type="button" data-action="preset" data-value="unknown">Unknown code</button><button type="button" data-action="preset" data-value="duplicate">Replay last event</button></div><button type="submit" class="primary full">Process incoming order</button></form><div class="hint">Recognizes codes and quantities in short messages (including “Please send”, “12m WLS-27” and “WLS-27: 12 metres”). All incoming messages are treated as untrusted and unclear orders are stopped.</div></section>
+<section class="card orderdesk"><div class="card-head"><div><div class="eyebrow">STEP 02–07 · ORDER PROCESSOR</div><h2>Order details</h2></div><span class="badge outline">Approval gates</span></div><div id="orderDetail"></div></section></div>
+<section class="card tablecard"><div class="card-head"><div><h2>Simulated WhatsApp channels</h2><p>Latest outbound messages and attached order documents by recipient.</p></div><button class="secondary" data-action="outbox">All notifications</button></div><div id="channelPanel" class="channel-grid"></div></section><section class="card tablecard"><div class="card-head"><div><div class="eyebrow">TRACKING</div><h2>Orders</h2></div><span id="ordercount" class="muted"></span></div><div id="orderTable"></div></section></section>
+<section id="stock" class="view hidden"><section class="card"><div class="card-head"><div><div class="eyebrow">SOURCE OF STOCK · SAMPLE DATA</div><h2>Google Sheets stock adapter</h2><p>Sandbox copy of a sheet; no live Google connection. Import the CSV exported from a sample Google Sheet.</p></div><span class="badge green">Mock adapter</span></div><div id="stockTable"></div><div class="toolbar"><button class="secondary" data-action="stockcsv">Download stock CSV</button><a class="secondary filebutton" href="sample-stock.csv" download>Original sample sheet</a><label class="filebutton">Import Google Sheet CSV<input id="stockfile" type="file" accept=".csv,text/csv"></label></div><div class="hint">On-hand stock stays unchanged at PI creation; available stock excludes reservations. Final invoice consumes reserved metres. Existing reservations cannot be overwritten.</div></section></section>
+<section id="outbox" class="view hidden"><section class="card"><div class="card-head"><div><div class="eyebrow">DELIVERY OUTBOX</div><h2>Customer &amp; team notifications</h2><p>All deliveries are simulated; failed messages can be retried without creating another order or invoice.</p></div><span class="badge demo">No external sends</span></div><div class="failure-row"><label>Test next notification failure<select id="failnext"><option value="">None</option><option value="any">Any channel</option><option>Customer</option><option>Accounts</option><option>Cutting</option></select></label><button class="secondary" data-action="arm">Set failure</button><span id="failureHint" class="muted"></span></div><div id="outboxTable"></div></section></section>
+<section id="audit" class="view hidden"><section class="card"><div class="card-head"><div><div class="eyebrow">AUDIT TRAIL</div><h2>Processing activity</h2><p>Every receipt, validation, employee approval and simulated delivery is logged.</p></div><button class="secondary" data-action="downloadlog">Export log</button></div><div id="auditTable"></div></section></section>
+<section id="how" class="view hidden"><div class="guide-grid"><section class="card"><div class="eyebrow">LIVE INTEGRATION PLAN</div><h2>From sandbox to production</h2><div class="flow"><div><b>1. WhatsApp inbound</b><p>Verified webhook receives an event ID, sender and body. Normalize to the simulator's input format. Existing ordinary WhatsApp groups cannot be assumed accessible via the API. Confirm current group eligibility and supported features with Meta; otherwise use customer 1:1 WhatsApp and approved internal channels.</p></div><div><b>2. Stock adapter</b><p>Google Sheets API reads the authorized range (fabric code, stock, rate). Transactional reservation in a durable database prevents double-selling; reconcile sheet with committed stock.</p></div><div><b>3. Order &amp; PI</b><p>Validate codes and quantities, reserve all lines, assign unique PI number and generate PDF. Send through authorized customer one-to-one messaging or an eligible group with documented opt-in and template rules.</p></div><div><b>4. Accounts</b><p>Payment reference, customer, PI and amount enter a delivery outbox for Accounts. Use an eligible API group or approved internal email/ERP queue. Employee checks actual bank receipt. Reference alone is not proof.</p></div><div><b>5. Cutting &amp; invoicing</b><p>After approval, notify Cutting with PI. Cutting employee confirms processing. Then create an immutable final invoice once and release the reservation into consumed stock. Actual tax details and numbering require finance configuration.</p></div></div><p><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/groups" target="_blank" rel="noopener">Meta Groups API documentation</a> · <a href="https://developers.google.com/workspace/sheets/api/guides/values" target="_blank" rel="noopener">Google Sheets API</a></p></section><section class="card"><div class="eyebrow">CONTROL MATRIX</div><h2>Automation vs approval</h2><div class="control"><span class="badge green">AUTO</span><div>Parse, check stock, reserve, draft PI, notification queue, order state and final PDF after required checks.</div></div><div class="control"><span class="badge amber">HUMAN</span><div>Ambiguous or repeated order review, stock discrepancies, bank/payment verification, cutting completion, cancellation/refunds and tax configuration.</div></div><h2 class="split-title">Failure handling</h2><ul class="clean"><li>Replay same webhook ID: ignored; different ID with same order: employee confirmation.</li><li>Stock unavailable: no partial reservation or PI; recheck after correcting the sample sheet.</li><li>Payment mismatches: approval blocked until corrected; reused reference rejected.</li><li>Transport error: failed outbox entry retained for retry; downstream gates stay closed.</li><li>Production: signed webhooks, unique keys, database transactions, retry backoff, dead-letter queue, role-based access and audit logs.</li></ul><div class="hint">This prototype stores data in this browser only, and uses a deterministic parser for common order phrasing and payment references (no live AI API calls). A real service needs secure credentials, durable data and authorized messaging access.</div></section></div></section>
+<footer>MONTLINO · Practical assessment · Sample data only · No commercial or tax-valid invoice is issued</footer></main><div role="status" aria-live="polite" id="toast" class="toast hidden"></div><div id="modal"></div><script>/* FabricFlow assessment engine: deterministic, simulated adapters, no external calls. */
+(function(root,factory){const api=factory();if(typeof module!=="undefined")module.exports=api;else root.FabricFlow=api;})(globalThis,()=>{
+const SAMPLE=[
+ {code:"WLS-27",name:"Forest Green Hopsack Checks (sample rate)",onHand:80,price:1450},
+ {code:"CTN-14",name:"Cotton twill / sand",onHand:120,price:650},
+ {code:"LIN-08",name:"Linen / natural",onHand:42,price:950},
+ {code:"VSC-12",name:"Viscose / navy",onHand:9,price:510},
+ {code:"SLK-05",name:"Silk blend / ivory",onHand:0,price:1850},
+ {code:"WLS-31",name:"Wool blend / midnight",onHand:65,price:1520}
+];
+const copy=x=>JSON.parse(JSON.stringify(x)), time=()=>new Date().toISOString(), round=n=>Math.round((n+Number.EPSILON)*100)/100;
+const currency=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",minimumFractionDigits:2}).format(n);
+function init(){return {stock:copy(SAMPLE),orders:[],events:{},outbox:[],audit:[],counter:0,failNext:null,version:1}}
+function log(s,type,detail,orderId=null){s.audit.unshift({at:time(),type,detail,orderId});}
+function order(s,id){const o=s.orders.find(a=>a.id===id);if(!o)throw Error("Order not found");return o}
+function reserved(s,code){return round(s.orders.filter(o=>o.reserved&&!o.final).flatMap(o=>o.lines).filter(l=>l.code===code).reduce((a,l)=>a+l.qty,0))}
+function available(s,code){const row=s.stock.find(r=>r.code===code);return row?round(row.onHand-reserved(s,code)):0}
+function parseOrder(message){
+ const cleaned=message.trim().replace(/^(?:hi|hello|good morning)[,! ]*\s*/i,"").replace(/^(?:please\s+)?(?:send|order|need|required)\s*:?\s*/i,"").replace(/\s+(?:please|thanks|thank you)[.!]?$/i,"");
+ const lines=cleaned.split(/\n|;|,(?!\d)|\s+and\s+/i).map(x=>x.trim()).filter(Boolean).filter(x=>!/^order\s*:?$/i.test(x));
+ if(!lines.length)throw Error("No order lines found. Use CODE 12 m, one per line.");
+ if(lines.length>20)throw Error("Maximum 20 line items per order.");
+ const found=new Map();
+ for(const l of lines){
+   const forward=l.match(/^(?:please\s+)?([A-Z][A-Z0-9]{1,11}-[A-Z0-9]{1,12})\s*(?:[:=x×-]\s*)?(\d+(?:\.\d{1,2})?)\s*(?:m|metres?|meters?)?$/i);
+   const reverse=l.match(/^(\d+(?:\.\d{1,2})?)\s*(?:m|metres?|meters?)\s*(?:of\s+)?([A-Z][A-Z0-9]{1,11}-[A-Z0-9]{1,12})$/i);
+   const m=forward||(reverse?[reverse[0],reverse[2],reverse[1]]:null);
+   if(!m)throw Error("Unclear order line: "+l+". Expected format WLS-27 12 m.");
+   const code=m[1].toUpperCase(), qty=Number(m[2]);
+   if(!Number.isFinite(qty)||qty<=0||qty>10000)throw Error("Quantity must be positive and at most 10,000 metres.");
+   found.set(code,round((found.get(code)||0)+qty));if(found.get(code)>10000)throw Error("Combined quantity exceeds 10,000 metres.");
+ }
+ return [...found].map(([code,qty])=>({code,qty})).sort((a,b)=>a.code.localeCompare(b.code))
+}
+function status(o,s){
+ if(o.cancelled)return "Cancelled";
+ if(o.final)return delivered(s,o.id,"customer-final")?"Invoiced":"Invoice delivery failed";
+ if(o.duplicateOf&&!o.repeatApproved)return "Duplicate review";
+ if(o.issues.length)return "Stock exception";
+ if(!o.pi)return "Received";
+ if(!delivered(s,o.id,"customer-pi"))return "PI delivery failed";
+ if(!o.payment)return "Awaiting payment";
+ if(!o.payment.verified)return delivered(s,o.id,"accounts")?"Accounts review":"Accounts delivery failed";
+ if(!delivered(s,o.id,"cutting"))return "Cutting delivery failed";
+ return "Cutting in progress";
+}
+function delivered(s,id,kind){return s.outbox.some(n=>n.orderId===id&&n.kind===kind&&n.status==="delivered")}
+function attempt(s,n){
+ n.attempts++;n.updatedAt=time();
+ if(s.failNext===n.channel || s.failNext==="any"){s.failNext=null;n.status="failed";n.error="Simulated transport failure";log(s,"Failure",n.channel+": "+n.error,n.orderId)}
+ else {n.status="delivered";n.error=null;log(s,"Notification",n.channel+" delivery simulated",n.orderId)}
+}
+function notify(s,o,kind,channel,text,document=null){
+ let n=s.outbox.find(m=>m.orderId===o.id&&m.kind===kind&&m.status!=="superseded");
+ if(n)return n;
+ const base=o.id+":"+kind;const versions=s.outbox.filter(m=>m.orderId===o.id&&m.kind===kind).length;
+ n={key:base+(versions?":"+(versions+1):""),orderId:o.id,kind,channel,body:text,document,status:"queued",attempts:0,createdAt:time()};s.outbox.unshift(n);attempt(s,n);return n;
+}
+function retry(s,key){let n=s.outbox.find(n=>n.key===key);if(!n)throw Error("Notification not found");if(n.status!=="failed")return n;attempt(s,n);return n}
+function assess(s,o){
+ if(o.reserved||o.cancelled||o.final)return o;
+ o.issues=[];
+ for(const l of o.lines){
+  const row=s.stock.find(x=>x.code===l.code);
+  if(!row)o.issues.push(l.code+" is not in the stock sheet.");
+  else if(available(s,l.code)<l.qty)o.issues.push(l.code+": requested "+l.qty+" m; available "+available(s,l.code)+" m.");
+ }
+ if(o.issues.length){log(s,"Exception",o.issues.join(" | "),o.id);return o}
+ o.lines=o.lines.map(l=>{const r=s.stock.find(x=>x.code===l.code);return {...l,name:r.name,rate:r.price,amount:round(l.qty*r.price)}});
+ o.reserved=true;
+ const subtotal=round(o.lines.reduce((a,l)=>a+l.amount,0));
+ // Illustrative 5% tax, not a tax determination.
+ const tax=round(subtotal*0.05);
+ o.pi={number:"PI-"+o.id.slice(4),date:time(),subtotal,tax,total:round(subtotal+tax)};
+ log(s,"Stock","All items available; stock reserved",o.id);log(s,"Document",o.pi.number+" generated",o.id);
+ notify(s,o,"customer-pi","Customer",o.customer+": "+o.pi.number+" | total "+currency(o.pi.total)+". Please share payment reference and amount.","pi");
+ return o
+}
+function ingest(s,{eventId,customer,message}){
+ eventId=String(eventId||"").trim();customer=String(customer||"").trim();message=String(message||"");
+ if(!eventId||eventId.length>100||!customer||customer.length>100)throw Error("Customer and valid message ID are required.");
+ const key="evt:"+eventId;
+ if(Object.hasOwn(s.events,key)){const existing=s.events[key];if(existing.customer!==customer||existing.message!==message)throw Error("Message ID already used for different content. Check the source.");
+  log(s,"Duplicate","Ignored replay "+eventId,existing.orderId);return {duplicate:true,order:existing.orderId?order(s,existing.orderId):null,error:existing.error||null}}
+ let lines;
+ try{lines=parseOrder(message)}catch(e){s.events[key]={customer,message,error:e.message};log(s,"Rejected",e.message);return {error:e.message}}
+ const fingerprint=JSON.stringify([customer.toLowerCase(),lines]);const previous=s.orders.find(o=>o.fingerprint===fingerprint&&!o.cancelled);
+ const id="ORD-"+String(++s.counter).padStart(4,"0");
+ const o={id,customer,eventId,message,fingerprint,lines,issues:[],reserved:false,pi:null,payment:null,paymentHistory:[],cuttingDone:false,final:null,cancelled:false,duplicateOf:previous?.id||null,repeatApproved:false,createdAt:time()};
+ s.orders.unshift(o);s.events[key]={customer,message,orderId:id};log(s,"Received","Webhook "+eventId+" parsed: "+lines.map(l=>l.code+" "+l.qty+"m").join(", "),id);
+ if(previous){log(s,"Duplicate","Similar order "+previous.id+" held for employee review",id);return {order:o,review:true}}
+ assess(s,o);return {order:o}
+}
+function approveRepeat(s,id){const o=order(s,id);if(!o.duplicateOf||o.repeatApproved||o.cancelled)throw Error("No repeat order pending");o.repeatApproved=true;log(s,"Approval","Employee confirmed intentional repeat",id);return assess(s,o)}
+function recheck(s,id){const o=order(s,id);if(o.duplicateOf&&!o.repeatApproved)throw Error("Review repeat order first");if(o.cancelled||o.pi)throw Error("Order cannot be rechecked");return assess(s,o)}
+function capture(s,id,reference,amount){
+ const o=order(s,id);reference=String(reference||"").trim().toUpperCase();amount=Number(amount);
+ if(o.cancelled||o.final||!o.pi||!delivered(s,id,"customer-pi"))throw Error("PI must be delivered before payment is recorded.");
+ if(o.payment)throw Error("Payment already recorded for this PI.");
+ if(!/^[A-Z0-9][A-Z0-9-]{5,39}$/.test(reference)||!Number.isFinite(amount)||amount<=0)throw Error("Enter a valid payment reference (6–40 characters) and positive amount.");
+ if(s.orders.some(x=>x.id!==id&&(x.payment?.reference===reference||(x.paymentHistory||[]).some(p=>p.reference===reference))))throw Error("Payment reference already used for another order.");
+ o.payment={reference,amount:round(amount),verified:false,capturedAt:time(),mismatch:round(amount)!==o.pi.total};
+ log(s,"Payment","Reference captured; employee verification required"+(o.payment.mismatch?" (amount mismatch)":""),id);
+ notify(s,o,"accounts","Accounts","Verify "+o.customer+" | "+o.pi.number+" | Ref "+reference+" | reported "+currency(amount)+" / due "+currency(o.pi.total),"pi");
+ return o
+}
+function paymentMessage(s,id,{eventId,message,customer}){
+ const o=order(s,id); const key="pay:"+String(eventId||"").trim();
+ if(!eventId||!message||!customer)throw Error("Payment webhook ID, customer and message are required.");
+ if(customer!==o.customer)throw Error("Payment sender does not match the customer on this PI.");
+ if(Object.hasOwn(s.events,key)){
+ const e=s.events[key];if(e.orderId!==id||e.message!==message)throw Error("Payment event ID reused with different content.");
+ log(s,"Duplicate","Ignored payment webhook replay "+eventId,id);return {duplicate:true,order:o};}
+ const refs=[...message.matchAll(/(?:UTR|transaction(?:\s+id)?|reference|ref)\s*(?:[:#=-]\s*|\s+)([A-Z0-9][A-Z0-9-]{5,39})\b/gi)];
+ const amounts=[...message.matchAll(/(?:amount\s*[:=]?\s*(?:INR|Rs\.?|₹)?\s*|(?:INR|Rs\.?|₹)\s*)([0-9]+(?:,[0-9]{2,3})*(?:\.[0-9]{1,2})?)\b/gi)];
+ const pis=[...message.matchAll(/\bPI-\d+\b/gi)];
+ if(refs.length!==1||amounts.length!==1||pis.length!==1)throw Error("Ambiguous payment. Include exactly one PI number, amount and UTR/reference.");
+ if(pis[0][0].toUpperCase()!==o.pi?.number)throw Error("Payment PI number does not match selected order.");
+ capture(s,id,refs[0][1],Number(amounts[0][1].replace(/,/g,"")));
+ s.events[key]={orderId:id,customer,message};o.payment.sourceMessage=message;o.payment.eventId=eventId;
+ return {order:o,duplicate:false};
+}
+function updateStock(s,code,onHand){
+ const r=s.stock.find(x=>x.code===code);onHand=Number(onHand);
+ if(!r||!Number.isFinite(onHand)||onHand<0||onHand<reserved(s,code))throw Error("Stock must be nonnegative and at least the reserved quantity.");
+ const old=r.onHand;r.onHand=round(onHand);log(s,"Stock",code+" sample sheet updated: "+old+" → "+r.onHand+" m");
+}
+function verify(s,id){
+ const o=order(s,id);
+ if(!o.payment||o.payment.verified||o.cancelled||o.final)throw Error("No unverified payment.");
+ if(o.payment.mismatch)throw Error("Reported amount differs from PI. Reconcile before approval.");
+ if(!delivered(s,id,"accounts"))throw Error("Accounts notification failed. Retry before verification.");
+ o.payment.verified=true;o.payment.verifiedAt=time();log(s,"Approval","Accounts confirmed receipt against bank record (simulated)",id);
+ notify(s,o,"cutting","Cutting","Release "+o.pi.number+" | "+o.customer+" | "+o.lines.map(l=>l.code+" "+l.qty+" m").join(", "),"pi");return o
+}
+function correctPayment(s,id){
+ const o=order(s,id);if(!o.payment||o.payment.verified||o.final||o.cancelled)throw Error("Only unverified payments may be corrected.");
+ // Keep previous reference reserved in audit; remove current notification, a new attempt is a new version.
+ log(s,"Correction","Accounts rejected prior reference "+o.payment.reference,id);
+ o.paymentHistory=o.paymentHistory||[];o.paymentHistory.push({...o.payment,rejectedAt:time()});
+ for(const n of s.outbox.filter(n=>n.orderId===id&&n.kind==="accounts"&&n.status!=="superseded")){n.status="superseded";n.updatedAt=time();}
+ o.payment=null;return o
+}
+function finish(s,id){
+ const o=order(s,id);
+ if(o.final)return o;
+ if(o.cancelled||!o.payment?.verified||!delivered(s,id,"cutting")||!o.reserved)throw Error("Accounts approval and cutting delivery are required.");
+ for(const l of o.lines){const row=s.stock.find(x=>x.code===l.code);if(!row||row.onHand<l.qty)throw Error("Stock reconciliation error.");}
+ o.cuttingDone=true;log(s,"Approval","Cutting team confirmed processing complete",id);
+ for(const l of o.lines){const row=s.stock.find(x=>x.code===l.code);row.onHand=round(row.onHand-l.qty);}
+ o.reserved=false;o.final={...o.pi,number:"INV-"+id.slice(4),date:time(),sourcePI:o.pi.number};
+ log(s,"Document",o.final.number+" automatically generated; reserved stock consumed",id);
+ notify(s,o,"customer-final","Customer",o.customer+": final commercial invoice "+o.final.number+" | "+currency(o.final.total),"final");return o
+}
+function cancel(s,id){const o=order(s,id);if(o.payment||o.final||o.cancelled)throw Error("Cannot cancel after payment capture; manual reconciliation required.");o.cancelled=true;o.reserved=false;log(s,"Approval","Employee cancelled order; reservation released",id);return o}
+function importStock(s,csv){
+ const rows=csv.trim().split(/\r?\n/);if(rows.length>200)throw Error("Maximum 199 stock rows for demo.");
+ if(rows.shift()?.trim().toLowerCase()!=="code,name,onhand,price")throw Error("CSV header must be code,name,onHand,price.");
+ const next=[],seen=new Set();
+ for(const line of rows){if(!line.trim())continue;const cells=line.split(",").map(x=>x.trim());if(cells.length!==4)throw Error("Expected four comma-separated columns (names without commas).");let [code,name,onHand,price]=cells;code=code.toUpperCase();if(!/^[A-Z][A-Z0-9]{1,11}-[A-Z0-9]{1,12}$/.test(code)||!name||seen.has(code)||onHand===""||price===""||!Number.isFinite(+onHand)||+onHand<0||!Number.isFinite(+price)||+price<=0||+price>1000000)throw Error("Invalid stock row: "+line);if(+onHand<reserved(s,code))throw Error(code+" has existing reservations larger than new on-hand stock.");seen.add(code);next.push({code,name,onHand:round(+onHand),price:round(+price)});}
+ if(!next.length)throw Error("Stock sheet requires at least one row.");
+ for(const r of s.stock){if(reserved(s,r.code)>0&&!seen.has(r.code))throw Error("Cannot remove reserved fabric "+r.code);}
+ s.stock=next;log(s,"Stock","Sample Google Sheets CSV imported ("+next.length+" rows)");
+}
+function exportStock(s){return ["code,name,onHand,price",...s.stock.map(r=>[r.code,r.name,r.onHand,r.price].join(","))].join("\n")}
+return {init,copy,currency,parseOrder,paymentMessage,updateStock,ingest,approveRepeat,recheck,capture,verify,correctPayment,finish,cancel,importStock,exportStock,retry,reserved,available,status,delivered,order,log};
+});
+</script><script>(()=>{"use strict";
+const F=window.FabricFlow, $=id=>document.getElementById(id), key="montlino-order-studio-v3";
+const E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let s;try{s=JSON.parse(localStorage.getItem(key))||F.init();if(s.version!==1||!Array.isArray(s.orders))s=F.init()}catch{s=F.init()}
+let selected=s.orders[0]?.id||null,view="workspace",lastEvent=null,toastTimer=null;
+const titles={workspace:["Order desk","Order to invoice, automated.","Process WhatsApp orders, reserve stock, and coordinate accounts and cutting in one place."],stock:["Stock sheet","Stock visibility.","Check inventory, reservations, and available metres against the sample sheet."],outbox:["Notifications","Team communication.","Inspect simulated customer, Accounts and Cutting delivery events and retry failures."],audit:["Activity log","Every step recorded.","Review the chronology of the order lifecycle and employee approvals."],how:["Integration guide","Built for a real workflow.","Sandbox today; secure, authorized integration when the business is ready."]};
+function toast(msg,error=false){$("toast").textContent=msg;$("toast").className="toast"+(error?" error":"");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),4500)}
+function persist(){try{localStorage.setItem(key,JSON.stringify(s))}catch{toast("Local storage unavailable; changes are session-only.",true)}}
+function newEvent(){return "wamid.test-"+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2,8)).slice(0,15)}
+function setView(v){view=v;for(const id of Object.keys(titles))$(id).classList.toggle("hidden",id!==v);document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===v));$("crumb").textContent=titles[v][0];$("thetitle").textContent=titles[v][1];$("subtitle").textContent=titles[v][2];window.scrollTo(0,0)}
+function badge(status){const cls=/Invoiced|Delivered|Available|Paid|Complete/.test(status)?"green":/failed|Exception|Rejected|Cancelled|Out of stock/i.test(status)?"red":/Awaiting|review|progress|Reserved|pending/i.test(status)?"amber":"outline";return '<span class="badge '+cls+'">'+E(status)+'</span>'}
+function btn(label,action,id,style="secondary",extra=""){return '<button class="'+style+'" data-action="'+action+'" data-id="'+E(id)+'" '+extra+'>'+E(label)+'</button>'}
+function docBtn(o,kind,label){return btn(label,"preview",o.id,"secondary",'data-kind="'+kind+'"')}
+function linesTable(lines,priced=true){return '<div class="table-wrap"><table><thead><tr><th>Fabric</th><th>Qty (m)</th>'+(priced?'<th>Rate / m</th><th>Amount</th>':'')+'</tr></thead><tbody>'+lines.map(x=>'<tr><td><b>'+E(x.code)+'</b>'+(x.name?'<small>'+E(x.name)+'</small>':'')+'</td><td>'+E(x.qty)+'</td>'+(priced?'<td>'+E(F.currency(x.rate))+'</td><td>'+E(F.currency(x.amount))+'</td>':'')+'</tr>').join("")+'</tbody></table></div>'}
+function render(){
+ const active=s.orders.filter(o=>!o.cancelled&&!o.final),exceptions=s.orders.filter(o=>!o.cancelled&&F.status(o,s).match(/exception|duplicate|failed/i)).length,failed=s.outbox.filter(n=>n.status==="failed").length;
+ $("metrics").innerHTML=[["Total orders",s.orders.length,"All inbound orders"],["Awaiting action",active.length,"Open order records"],["Exceptions",exceptions,"Orders needing attention"],["Final invoices",s.orders.filter(o=>o.final).length,"Completed workflows"]].map(([title,num,desc])=>'<div class="metric"><small>'+title+'</small><strong>'+num+'</strong><span>'+desc+'</span></div>').join("");
+ $("navfails").textContent=failed?String(failed):"";
+ $("ordercount").textContent=s.orders.length+" order"+(s.orders.length===1?"":"s");
+ $("orderTable").innerHTML=s.orders.length?'<div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>PI total</th><th>Received</th></tr></thead><tbody>'+s.orders.map(o=>'<tr class="selectable '+(o.id===selected?"selected":"")+'" tabindex="0" role="button" data-action="select" data-id="'+o.id+'"><td>'+o.id+'</td><td>'+E(o.customer)+'</td><td>'+badge(F.status(o,s))+'</td><td>'+(o.pi?E(F.currency(o.pi.total)):"—")+'</td><td>'+E(new Date(o.createdAt).toLocaleString("en-IN"))+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">No orders yet. Process a sample message above to begin.</div>';
+ $("channelPanel").innerHTML=["Customer","Accounts","Cutting"].map(ch=>{const messages=s.outbox.filter(n=>n.channel===ch&&n.status!=="superseded").slice(0,2);return '<div class="channel"><strong>'+ch+' · test channel</strong>'+ (messages.length?messages.map(n=>'<div class="channel-message"><small>'+E(n.orderId)+' · '+E(n.status)+'</small><p>'+E(n.body)+'</p>'+(n.document?btn("View document","preview",n.orderId,"secondary", 'data-kind="'+n.document+'"'):"")+(n.status==="failed"?btn("Retry","retry",n.key):"")+'</div>').join(""):'<p class="muted">Waiting for order event.</p>')+'</div>'}).join("");
+ renderOrder();renderStock();renderOutbox();renderAudit();persist();
+}
+function renderOrder(){
+ const o=s.orders.find(x=>x.id===selected);
+ if(!o){$("orderDetail").innerHTML='<div class="empty"><div class="empty-icon">▧</div><strong>Ready for your first order</strong><p>Process the sample WhatsApp message to check stock and automatically issue a draft proforma invoice.</p></div>';return}
+ const stages=[["Received",true],["Stock",!!o.pi],["PI sent",F.delivered(s,o.id,"customer-pi")],["Accounts",!!o.payment?.verified],["Cutting",!!o.cuttingDone],["Invoice",!!o.final]];
+ let found=false;
+ const stagehtml=stages.map(([label,done])=>{let cls=done?"done":(!found?"current":"");if(!done)found=true;return '<div class="stage '+cls+'"><i></i>'+label+'</div>'}).join("");
+ const st=F.status(o,s);
+ let html='<div class="order-heading"><div><h3>'+o.id+' · '+E(o.customer)+'</h3><div class="muted">'+E(o.eventId)+'</div></div>'+badge(st)+'</div><div class="stagebar">'+stagehtml+'</div>'+linesTable(o.lines,!!o.pi);
+ if(o.cancelled){html+='<div class="gate warn"><h3>Order cancelled</h3><p>Any reserved stock was released. No final invoice can be generated.</p></div>'}
+ else if(o.duplicateOf&&!o.repeatApproved){html+='<div class="gate warn"><h3>Possible duplicate order</h3><p>Same customer, codes and quantities as '+E(o.duplicateOf)+'. Nothing was reserved. Confirm only if this is a genuine new order.</p><div class="actions">'+btn("Confirm intentional repeat","repeat",o.id,"primary")+btn("Cancel duplicate","cancel",o.id)+'</div></div>'}
+ else if(o.issues.length){html+='<div class="gate warn"><h3>Stock exception — no PI issued</h3><ul class="clean">'+o.issues.map(x=>'<li>'+E(x)+'</li>').join("")+'</ul><div class="actions">'+btn("Recheck stock","recheck",o.id,"primary")+btn("Open stock sheet","stock",o.id)+btn("Cancel order","cancel",o.id)+'</div></div>'}
+ else if(o.pi){
+ html+='<div class="totals"><div><span class="muted">'+E(o.pi.number)+' · Draft proforma</span><br><span class="muted">Subtotal '+E(F.currency(o.pi.subtotal))+' + sample tax '+E(F.currency(o.pi.tax))+'</span></div><strong>'+E(F.currency(o.pi.total))+'</strong></div><div class="doc-actions">'+docBtn(o,"pi","View PI")+btn("Download PI PDF","pdf",o.id,"secondary",'data-kind="pi"')+'</div>';
+ if(!F.delivered(s,o.id,"customer-pi"))html+='<div class="gate warn"><h3>Customer PI delivery failed</h3><p>Payment capture stays locked. Retry the notification in the outbox.</p>'+btn("Open notifications","outbox",o.id,"primary")+'</div>';
+ else if(!o.payment){html+='<div class="gate"><h3>Capture customer payment message</h3><p>Simulate a customer sharing payment reference and amount. Notification to Accounts is automatic.</p><form id="paymentForm" data-id="'+o.id+'"><label>Simulated inbound WhatsApp payment message<textarea id="paymsg" rows="3" required placeholder="PI-0001 paid INR 21682.50. UTR: DEMO-UTR-0001"></textarea></label><label>Payment webhook event ID<input id="payevent" required value="payment-'+o.id+'-'+(o.paymentHistory?.length||0)+'"></label><div class="actions"><button type="button" class="secondary" data-action="payexample" data-id="'+o.id+'">Load sample message</button><button class="primary" type="submit">Process payment message</button></div></form><div class="actions">'+btn("Cancel order","cancel",o.id)+'</div></div>';}
+ else if(!o.payment.verified){
+ let sent=F.delivered(s,o.id,"accounts");html+='<div class="gate '+(o.payment.mismatch||!sent?"warn":"")+'"><h3>Accounts verification required</h3><p>Ref <b>'+E(o.payment.reference)+'</b> · '+E(F.currency(o.payment.amount))+' received (reported). Accounts delivery: '+(sent?"simulated delivered":"failed")+'.</p>'+(o.payment.mismatch?'<p><b>Amount mismatch:</b> payment cannot be approved until reconciled.</p>':'<p>Employee verifies against bank record. Reference alone is not proof of payment.</p>')+'<div class="actions">'+btn("Approve verified payment","verify",o.id,"primary",o.payment.mismatch||!sent?"disabled":"")+btn("Reject / correct payment","correct",o.id)+(!sent?btn("Retry in notifications","outbox",o.id):"")+'</div></div>';
+ }else if(!o.final){
+ let sent=F.delivered(s,o.id,"cutting");html+='<div class="gate '+(!sent?"warn":"success")+'"><h3>Accounts approved</h3><p>Payment verified (simulated). Cutting order document '+(sent?"delivered to test Cutting group.":"delivery failed; processing is on hold.")+'</p><div class="actions">'+btn("Confirm cutting complete","finish",o.id,"primary",!sent?"disabled":"")+(!sent?btn("Open notifications","outbox",o.id):"")+'</div></div>';
+ }else{html+='<div class="gate success"><h3>✓ '+E(o.final.number)+' generated</h3><p>Accounts and cutting checks completed. Reserved stock consumed. Final invoice delivery: '+(F.delivered(s,o.id,"customer-final")?"simulated delivered":"failed; retry in notifications")+'.</p><div class="actions">'+docBtn(o,"final","View final invoice")+btn("Download invoice PDF","pdf",o.id,"primary",'data-kind="final"')+'</div></div>'}
+ }
+ $("orderDetail").innerHTML=html;
+}
+function renderStock(){
+ $("stockTable").innerHTML='<div class="table-wrap"><table><thead><tr><th>Fabric code</th><th>Description</th><th>On hand (m)</th><th>Reserved (m)</th><th>Available (m)</th><th>Rate / m</th><th>Status</th><th>Update</th></tr></thead><tbody>'+s.stock.map(r=>'<tr><td><b>'+E(r.code)+'</b></td><td>'+E(r.name)+'</td><td>'+r.onHand+'</td><td>'+F.reserved(s,r.code)+'</td><td><b>'+F.available(s,r.code)+'</b></td><td>'+E(F.currency(r.price))+'</td><td>'+badge(F.available(s,r.code)>0?"Available":"Out of stock")+'</td><td><input aria-label="On-hand metres for '+E(r.code)+'" id="qty-'+E(r.code)+'" type="number" step="0.01" min="0" value="'+r.onHand+'" style="width:90px"><button class="secondary" data-action="stockedit" data-id="'+E(r.code)+'">Save</button></td></tr>').join("")+'</tbody></table></div>';
+}
+function renderOutbox(){
+ $("failureHint").textContent=s.failNext?"Armed: "+s.failNext+" (one attempt)":"No failure armed";
+ $("outboxTable").innerHTML=s.outbox.length?s.outbox.map(n=>'<div class="entry"><div><strong>'+E(n.channel)+'</strong><small>'+E(n.orderId)+' · '+E(n.kind)+'</small></div><div><p>'+E(n.body)+'</p><small>'+E(new Date(n.updatedAt||n.createdAt).toLocaleString("en-IN"))+' · '+n.attempts+' attempt(s)'+(n.error?' · '+E(n.error):'')+'</small><div class="actions">'+(n.document?btn("View attached document","preview",n.orderId,"secondary",'data-kind="'+n.document+'"'):"")+'</div></div><div>'+badge(n.status==="delivered"?"Delivered (simulated)":n.status==="failed"?"Failed":n.status==="superseded"?"Superseded":"Queued")+(n.status==="failed"?'<div class="actions">'+btn("Retry delivery","retry",n.key,"primary")+'</div>':"")+'</div></div>').join(""):'<div class="empty">No notifications. Process a sample order or arm a failure for the next delivery.</div>';
+}
+function renderAudit(){
+ $("auditTable").innerHTML=s.audit.length?s.audit.map(a=>'<div class="entry"><div>'+badge(a.type)+'<small>'+E(new Date(a.at).toLocaleString("en-IN"))+'</small></div><div><p>'+E(a.detail)+'</p></div><div class="muted">'+E(a.orderId||"—")+'</div></div>').join(""):'<div class="empty">No events recorded yet.</div>';
+}
+function documentHTML(o,k){
+ const d=k==="final"?o.final:o.pi;
+ if(!d)throw Error("Document not yet available.");
+ return '<div class="document"><div class="doc-head"><div><strong>MONTLINO</strong><p>Sample supplier • Assessment only</p></div><div><h3>'+(k==="final"?"Commercial Invoice":"Proforma Invoice")+'</h3><b>'+E(d.number)+'</b><p>'+E(new Date(d.date).toLocaleDateString("en-IN"))+'</p></div></div><div class="divider"></div><p><b>Bill to:</b> '+E(o.customer)+'<br><b>Order:</b> '+E(o.id)+(d.sourcePI?'<br><b>Source PI:</b> '+E(d.sourcePI):"")+'</p>'+linesTable(o.lines)+'<p><b>Subtotal:</b> '+E(F.currency(d.subtotal))+'<br><b>Illustrative tax (5%):</b> '+E(F.currency(d.tax))+'</p><div class="totals"><b>Grand total</b><strong>'+E(F.currency(d.total))+'</strong></div>'+(k==="final"?'<p>Payment verified (simulated) · Ref '+E(o.payment.reference)+'</p>':'<p>Draft proforma only; payment and cutting approval still required.</p>')+'<p class="legal">SAMPLE / NOT TAX VALID. Company, pricing, tax rate and customer are test data.</p></div>';
+}
+function preview(o,k){$("modal").innerHTML='<div class="modal-back" role="dialog" aria-modal="true" aria-label="Invoice document"><div class="modal-card"><div class="modal-top"><h2>Document preview</h2><button class="secondary" data-action="close">Close</button></div>'+documentHTML(o,k)+btn("Download PDF","pdf",o.id,"primary",'data-kind="'+k+'"')+'</div></div>';}
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function pdf(o,k){
+ const d=k==="final"?o.final:o.pi;if(!d)throw Error("Document unavailable");
+ // Minimal standard PDF with ASCII-only strings; line table and totals fit a page for up to 20 parsed items.
+ const pEsc=t=>String(t).replace(/[^\x20-\x7e]/g,"?").replace(/[\\()]/g,"\\$&");
+ const T=(x,y,str,size=11,font="F1")=>"BT /"+font+" "+size+" Tf "+x+" "+y+" Td ("+pEsc(str)+") Tj ET\n";
+ const R=(x,y,w,h,fill)=>fill+" rg "+x+" "+y+" "+w+" "+h+" re f\n";
+ const money=n=>"INR "+Number(n).toFixed(2);
+ let c=R(0,755,595,87,"0.10 0.23 0.18")+"1 1 1 rg\n"+T(38,800,"MONTLINO",22,"F2")+T(38,779,"ASSESSMENT DEMO",10)+T(320,800,k==="final"?"COMMERCIAL INVOICE":"PROFORMA INVOICE",15,"F2")+T(320,777,d.number+"  |  "+d.date.slice(0,10),10);
+ c+="0.10 0.19 0.15 rg\n"+T(38,730,"Bill to: "+o.customer.slice(0,65),13,"F2")+T(38,712,"Order: "+o.id+(d.sourcePI?"  |  Source PI: "+d.sourcePI:""),10);
+ c+=R(38,676,519,22,"0.91 0.94 0.91")+"0.1 0.2 0.15 rg\n"+T(45,683,"Fabric / description",10,"F2")+T(305,683,"Qty (m)",10,"F2")+T(375,683,"Rate / m",10,"F2")+T(477,683,"Amount",10,"F2");
+ let y=661;for(const l of o.lines){c+=T(45,y,(l.code+" / "+l.name).slice(0,42),9)+T(305,y,String(l.qty),9)+T(375,y,money(l.rate),9)+T(477,y,money(l.amount),9);y-=19;}
+ y-=10;c+=T(350,y,"Subtotal: "+money(d.subtotal),11);y-=18;c+=T(350,y,"Sample tax (5%): "+money(d.tax),11);y-=27;c+=R(317,y-7,240,25,"0.10 0.23 0.18")+"1 1 1 rg\n"+T(329,y+1,"Total "+money(d.total),13,"F2");y-=28;c+="0.10 0.19 0.15 rg\n"+T(38,y,k==="final"?"Payment verified (simulated) / Ref: "+o.payment.reference:"Draft PI: subject to payment verification.",9);c+=T(38,48,"SAMPLE DOCUMENT - NOT TAX VALID - No actual commercial transaction",10,"F2");
+ const objs=["<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Kids [3 0 R] /Count 1 >>","<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>","<< /Length "+c.length+" >>\nstream\n"+c+"endstream"];
+ let out="%PDF-1.4\n",offsets=[0];objs.forEach((x,i)=>{offsets.push(out.length);out+=(i+1)+" 0 obj\n"+x+"\nendobj\n"});const start=out.length;out+="xref\n0 "+offsets.length+"\n0000000000 65535 f \n"+offsets.slice(1).map(x=>String(x).padStart(10,"0")+" 00000 n \n").join("")+"trailer\n<< /Size "+offsets.length+" /Root 1 0 R >>\nstartxref\n"+start+"\n%%EOF"; download(new Blob([out],{type:"application/pdf"}),d.number+".pdf");
+}
+function updateBubble(){$("bubble").textContent=$("message").value||"(Empty message)";$("groupLabel").textContent=$("customer").value+" • Test group"}
+$("eventid").value=newEvent();updateBubble();
+$("message").addEventListener("input",updateBubble);$("customer").addEventListener("change",updateBubble);
+document.addEventListener("submit",e=>{if(e.target.id==="orderForm"){e.preventDefault();try{const data={eventId:$("eventid").value,customer:$("customer").value,message:$("message").value};const r=F.ingest(s,data);lastEvent=data;if(r.order)selected=r.order.id;render();if(r.error)toast(r.error,true);else if(r.duplicate)toast("Webhook replay ignored: no duplicate order created.");else if(r.review)toast("Possible duplicate held for review.");else toast(r.order.issues.length?"Stock exception recorded. No PI generated.":"Order processed. Draft PI generated.");$("eventid").value=newEvent()}catch(err){toast(err.message,true)}}else if(e.target.id==="paymentForm"){e.preventDefault();try{const o=F.order(s,e.target.dataset.id);const result=F.paymentMessage(s,o.id,{eventId:$("payevent").value,message:$("paymsg").value,customer:o.customer});render();toast(result.duplicate?"Payment replay ignored.":"Reference extracted; Accounts verification required.")}catch(err){toast(err.message,true)}}});
+document.addEventListener("click",e=>{
+ const nav=e.target.closest("[data-view]");if(nav){setView(nav.dataset.view);return}
+ const b=e.target.closest("[data-action]");if(!b||b.disabled)return;const {action,id,kind,value}=b.dataset;
+ try{
+ switch(action){
+ case "reset":if(confirm("Reset this sandbox? All locally saved sample orders, notifications and stock changes will be cleared.")){s=F.init();selected=null;lastEvent=null;$("eventid").value=newEvent();$("failnext").value="";render();setView("workspace");toast("Sample workspace reset.")}return;
+ case "preset":if(value==="duplicate"){if(!lastEvent){toast("Process an event first.",true);return}$("customer").value=lastEvent.customer;$("eventid").value=lastEvent.eventId;$("message").value=lastEvent.message;}else{$("eventid").value=newEvent();$("message").value=value==="short"?"VSC-12 25 m":value==="unknown"?"XYZ-99 5 m":"Please send WLS-27 12 m and 5 m of CTN-14"}updateBubble();return;
+ case "guided":setView("workspace");$("customer").value="Atlas Tailoring";$("eventid").value=newEvent();$("message").value="Please send WLS-27 1.8 m and 2.5 m of CTN-14";updateBubble();$("message").focus();toast("Sample order loaded. Click Process incoming order to begin.");return;
+ case "select":selected=id;renderOrder();render();return;
+ case "stockedit":F.updateStock(s,id,$("qty-"+id).value);toast("Sample sheet stock updated.");break;
+ case "stock":setView("stock");return;
+ case "outbox":setView("outbox");return;
+ case "repeat":F.approveRepeat(s,id);toast("Intentional repeat confirmed.");break;
+ case "recheck":F.recheck(s,id);toast("Stock checked again.");break;
+ case "cancel":if(!confirm("Cancel this sample order and release any reserved stock?"))return;F.cancel(s,id);toast("Order cancelled; stock released.");break;
+ case "payexample":{const o=F.order(s,id);$("paymsg").value=o.pi.number+" paid INR "+o.pi.total.toFixed(2)+". UTR: DEMO-UTR-"+id.slice(4)+"-"+((o.paymentHistory?.length||0)+1);}return;
+ case "verify":F.verify(s,id);toast("Payment verified; Cutting document sent to test outbox.");break;
+ case "correct":F.correctPayment(s,id);toast("Payment rejected; capture a corrected reference and amount.");break;
+ case "finish":F.finish(s,id);toast("Cutting confirmed; final commercial invoice generated.");break;
+ case "retry":F.retry(s,id);toast("Delivery retried.");break;
+ case "arm":s.failNext=$("failnext").value||null;toast(s.failNext?"Next matching delivery will fail once.":"Failure simulation cleared.");break;
+ case "preview":preview(F.order(s,id),kind);return;
+ case "pdf":pdf(F.order(s,id),kind);toast("Sample PDF downloaded.");return;
+ case "close":$("modal").innerHTML="";return;
+ case "stockcsv":download(new Blob([F.exportStock(s)],{type:"text/csv"}),"FabricFlow-Stock.csv");return;
+ case "downloadlog":download(new Blob([JSON.stringify({orders:s.orders,notifications:s.outbox,audit:s.audit},null,2)],{type:"application/json"}),"FabricFlow-Audit.json");return;
+ default:return
+ }
+ render();
+ }catch(err){toast(err.message,true)}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").innerHTML="";if((e.key==="Enter"||e.key===" ")&&e.target.tagName==="TR"&&e.target.dataset.action==="select"){e.preventDefault();selected=e.target.dataset.id;render();}});
+$("stockfile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>100000)throw Error("CSV is too large for demo.");F.importStock(s,await f.text());render();toast("Sample stock sheet imported.")}catch(err){toast(err.message,true)}finally{e.target.value=""}});
+render();setView("workspace");
+})();
+</script></body></html>
